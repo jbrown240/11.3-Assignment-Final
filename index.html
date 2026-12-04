@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow | Study &amp; Task Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <h1>FocusFlow</h1>
+      <p class="subtitle">Study tasks &amp; session notes</p>
+    </div>
+  </header>
+
+  <main class="container dashboard-grid">
+    <!-- Left panel: task manager and live stats -->
+    <section class="card">
+      <h2>Study Tasks</h2>
+
+      <!-- Counters updated by variables and functions in app.js -->
+      <div class="stats-bar">
+        <div class="stat-box">
+          <span class="stat-label">Total Tasks</span>
+          <span id="total-tasks" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Completed</span>
+          <span id="completed-tasks" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Study Mins</span>
+          <span id="total-minutes" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <!-- Form to add a new task -->
+      <form id="task-form" class="task-form">
+        <input type="text" id="task-title" placeholder="e.g. Read chapter 6 or study for quiz" required />
+        <input type="number" id="task-minutes" placeholder="Mins" min="5" max="300" value="30" required />
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+
+      <!-- Filter controls -->
+      <div class="filter-group">
+        <button type="button" class="btn-filter active" data-filter="all">All</button>
+        <button type="button" class="btn-filter" data-filter="pending">Pending</button>
+        <button type="button" class="btn-filter" data-filter="completed">Completed</button>
+      </div>
+
+      <!-- Task items get added here dynamically -->
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+
+    <!-- Right panel: scratchpad reading from notes.txt via AJAX -->
+    <aside class="card">
+      <h2>Session Notes</h2>
+      <p class="helper-text">Loads starter notes from <code>notes.txt</code> via AJAX and keeps your edits saved.</p>
+
+      <textarea id="notes-area" rows="12" placeholder="Loading notes.txt..."></textarea>
+
+      <div class="ajax-controls">
+        <button type="button" id="load-btn" class="btn btn-secondary">Load notes.txt</button>
+        <button type="button" id="save-btn" class="btn btn-primary">Save Notes</button>
+        <button type="button" id="download-btn" class="btn btn-secondary">Export .txt</button>
+      </div>
+      <p id="ajax-status" class="status-msg" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
